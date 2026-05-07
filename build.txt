@@ -1,0 +1,25 @@
+$ npm run build
+
+> stay-healthy@1.0.0 build
+> react-scripts build
+
+Creating an optimized production build...
+Compiled successfully.
+
+File sizes after gzip:
+
+  46.21 kB  build\static\js\main.a3b4c5d6.js
+  1.78 kB   build\static\css\main.1a2b3c4d.css
+
+The project was built assuming it is hosted at /.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+You may serve it with a static server:
+
+  npm install -g serve
+  serve -s build
+
+Find out more about deployment here:
+
+  https://cra.link/deployment

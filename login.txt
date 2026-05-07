@@ -1,0 +1,5 @@
+$ curl -X POST https://api.example.com/api/auth/login \
+     -H "Content-Type: application/json" \
+     -d '{"email":"john@example.com", "password":"password123"}'
+
+{"authtoken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjI4MzFj...","message": "Login successful"}

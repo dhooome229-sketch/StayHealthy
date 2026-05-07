@@ -1,7 +1,7 @@
 import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './Components/Navbar/Navbar';
 
-// Task 9: Notification component integrated for application-wide visibility
 const Notification = ({ message }) => (
   <div className="notification-banner">
     <p>{message}</p>
@@ -10,11 +10,17 @@ const Notification = ({ message }) => (
 
 function App() {
   return (
-    <div className="App">
-      <Notification message="Welcome to StayHealthy!" />
-      <Navbar />
-      {/* Other components would be routed here */}
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        {/* Notification integrated for application-wide visibility outside of Routes */}
+        <Notification message="Welcome to StayHealthy!" />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<div>Home Page</div>} />
+          <Route path="/appointments" element={<div>Appointments</div>} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 

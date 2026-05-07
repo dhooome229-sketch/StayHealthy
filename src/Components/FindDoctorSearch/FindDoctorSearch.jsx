@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-// Task 8: FindDoctorSearch.jsx that implements doctor search functionality
 function FindDoctorSearch() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [specialty, setSpecialty] = useState('');
+  const navigate = useNavigate();
   
   const handleSearch = () => {
-    console.log(`Searching for doctor: ${searchQuery}`);
-    // Doctor search logic
+    if (specialty) {
+      navigate(`/search?specialty=${specialty}`);
+    }
   };
 
   return (
     <div className="find-doctor-search">
-      <input 
-        type="text" 
-        placeholder="Search doctors, clinics, hospitals, etc." 
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-      />
+      <select value={specialty} onChange={(e) => setSpecialty(e.target.value)}>
+        <option value="">Select Specialty</option>
+        <option value="Dentist">Dentist</option>
+        <option value="Cardiologist">Cardiologist</option>
+        <option value="Dermatologist">Dermatologist</option>
+      </select>
       <button onClick={handleSearch}>Search</button>
     </div>
   );

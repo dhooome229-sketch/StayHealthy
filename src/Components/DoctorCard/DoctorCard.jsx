@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 
-// Task 19: DoctorCard.jsx which must include cancel appointment logic
 function DoctorCard({ doctorName, specialty }) {
   const [appointmentBooked, setAppointmentBooked] = useState(true);
 
   const handleCancelAppointment = () => {
     setAppointmentBooked(false);
-    console.log(`Appointment with ${doctorName} cancelled.`);
+    // interact with localStorage to remove stored appointment data
+    localStorage.removeItem('appointmentData');
   };
 
   return (
